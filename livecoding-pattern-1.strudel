@@ -1,0 +1,29 @@
+$: s("[bd <hh oh>]*2").bank("tr909").dec(.4)
+.room(.5)
+.pan("0 1")
+
+$: s("bd:1").beat("0, 4, 8, 11, 14", 16)
+.gain("[0.25 1 0.25 1 1]")
+.room(.5)
+
+$: sound("hh:0 hh:1 hh:2 hh:3")
+  .room(.5)
+.delay(.5)
+.lpf(sine.range(200, 4000).slow(2))
+                            
+$: chord("G D C E").voicing()
+.sound("supersaw")
+.slow(4)
+.lpf(600)
+
+$: n("0 2 4 6").chord("<G D C E>").voicing()
+.sound("supersaw")
+.fast(2)
+.lpf(600)
+.firstOf(3, x => x.rev())
+
+$: note("G E D C")
+.gain("[0.25 1]*2")
+.lpr(800)
+.lastOf(3, x => x.rev())
+._punchcard()
